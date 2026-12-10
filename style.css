@@ -473,23 +473,57 @@ strong { color: var(--ink); }
 .edu h4 { font-size: 19px; }
 .edu p { margin-bottom: 4px; }
 
-.courses { list-style: none; margin: 0; padding: 6px 22px; }
-.courses li {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 11px 0;
-  border-bottom: 1px dashed var(--line);
-  font-size: 15.5px;
-}
-.courses li:last-child { border-bottom: 0; }
-.courses a { text-decoration: none; }
-.courses a:hover { color: var(--accent); }
-.courses em { font-style: normal; color: var(--soft); font-size: 14px; margin-left: 4px; }
 
 .toolbox { display: grid; gap: 12px; }
 .toolbox h4 { font-size: 14px; color: var(--accent); letter-spacing: .03em; }
 .toolbox p { margin: 0; font-size: 15.5px; }
+
+/* courses: a book of station stamps */
+.intro { text-align: center; color: var(--soft); margin: -4px 0 30px; }
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 18px;
+}
+.stamp-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform .25s, background .8s, border-color .8s;
+}
+a.stamp-card:hover { transform: translateY(-3px); }
+.eki {
+  flex: none;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px double var(--accent);
+  outline: 1.5px dashed var(--accent);
+  outline-offset: -10px;
+  color: var(--accent);
+  font-family: "Zen Maru Gothic", sans-serif;
+  line-height: 1.1;
+  opacity: .85;
+  transform: rotate(-12deg);
+  transition: transform .3s;
+}
+.stamp-card:hover .eki { transform: rotate(0) scale(1.06); }
+.eki b { font-size: 19px; font-weight: 900; }
+.eki small { font-size: 10.5px; font-weight: 700; letter-spacing: .03em; }
+.course { display: flex; flex-direction: column; gap: 2px; }
+.course strong { font-size: 15.5px; line-height: 1.35; }
+.course em { font-style: normal; font-size: 13.5px; color: var(--soft); }
+.go { font-size: 13px; font-weight: 800; color: var(--accent); }
 
 /* contact: a red post box */
 .contact {
@@ -571,7 +605,6 @@ footer {
   #line { font-size: 16.5px; }
   .ticket, .ticket.wide { grid-column: span 6; }
   .contact { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 28px; }
-  .courses li { flex-direction: column; gap: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
