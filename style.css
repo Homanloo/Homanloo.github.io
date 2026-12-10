@@ -491,17 +491,6 @@ strong { color: var(--ink); }
 .toolbox h4 { font-size: 14px; color: var(--accent); letter-spacing: .03em; }
 .toolbox p { margin: 0; font-size: 15.5px; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chips span {
-  padding: 6px 15px;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  font-weight: 700;
-  font-size: 15px;
-  box-shadow: var(--shadow);
-}
-
 /* contact: a red post box */
 .contact {
   display: grid;
