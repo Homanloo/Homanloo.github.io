@@ -344,31 +344,13 @@ strong { color: var(--ink); }
   box-shadow: var(--shadow);
 }
 .portrait img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.35);
   transform-origin: 52% 30%;
-  transition: opacity 1.2s;
 }
-
-/* By night he is cut out of the photo and stands under the moonlit sky of the hero painting. */
-.portrait::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("assets/hero-night.webp") 0 0 / cover;
-  opacity: 0;
-  transition: opacity 1.2s;
-}
-.portrait .night {
-  opacity: 0;
-  filter: brightness(.64) saturate(.7) drop-shadow(0 0 5px rgba(190, 210, 255, .35));
-}
-[data-theme="night"] .portrait::before, [data-theme="night"] .portrait .night { opacity: 1; }
-[data-theme="night"] .portrait .day { opacity: 0; }
 .about-text { font-size: 17.5px; }
 .about-text p:last-child { margin-bottom: 0; }
 
