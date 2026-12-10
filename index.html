@@ -5,63 +5,100 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mohammad Homanloo</title>
   <meta name="description" content="Chemical engineer who writes numerical code. M.Sc. student in Modeling, Simulation & Control at Sharif University of Technology.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23f37726' text-anchor='middle'%3EmH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="assets/avatar.webp">
+  <script>
+    // Set the theme before the page paints, so there is no flash of the wrong one.
+    document.documentElement.dataset.theme = localStorage.getItem("theme")
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top"><span class="dot"></span>homanloo<span class="muted">.ipynb</span></a>
-  <nav>
-    <a href="#work">Work</a>
-    <a href="#projects">Projects</a>
-    <a href="#background">Background</a>
-    <a href="#contact">Contact</a>
+  <nav class="route" aria-label="Sections">
+    <a href="#top" data-stop="top"><span class="pin"></span><span class="lbl">Home</span></a>
+    <a href="#about" data-stop="about"><span class="pin"></span><span class="lbl">About</span></a>
+    <a href="#work" data-stop="work"><span class="pin"></span><span class="lbl">Work</span></a>
+    <a href="#projects" data-stop="projects"><span class="pin"></span><span class="lbl">Projects</span></a>
+    <a href="#background" data-stop="background"><span class="pin"></span><span class="lbl">Background</span></a>
+    <a href="#contact" data-stop="contact"><span class="pin"></span><span class="lbl">Contact</span></a>
   </nav>
+  <button class="toggle" id="toggle" type="button" aria-label="Switch between day and night">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+  </button>
 </header>
 
-<main id="top">
+<section class="hero" id="top">
+  <img class="scene day" src="assets/hero-day.webp" alt="Anime-style painting of Mohammad sitting at a small countryside train stop on a sunny summer day, with rice fields and big white clouds">
+  <img class="scene night" src="assets/hero-night.webp" alt="" aria-hidden="true">
+  <canvas id="sky" aria-hidden="true"></canvas>
 
-  <section class="hero">
-    <div class="hero-text">
-      <p class="prompt">In [1]: <span>whoami</span></p>
-      <h1>Mohammad Homanloo</h1>
-      <p class="lead">Chemical engineer who writes numerical code.</p>
-      <p>
-        M.Sc. student in Modeling, Simulation &amp; Control at Sharif University of Technology,
-        and software developer at Hatch-Up Capital. I turn transport equations into solvers,
-        and messy data into decisions.
-      </p>
+  <div class="hero-inner">
+    <h1>Mohammad<br>Homanloo</h1>
+    <p class="kicker">Chemical engineer · Tehran, Iran</p>
+
+    <div class="dialogue">
+      <span class="nameplate">Mohammad</span>
+      <p id="line">Hi! I'm a chemical engineer who writes numerical code. I turn transport equations into solvers, and messy data into decisions.</p>
       <div class="links">
         <a class="btn primary" href="mailto:homanloom@gmail.com">Email me</a>
         <a class="btn" href="https://github.com/Homanloo/cv/blob/main/CV-Homanloo.pdf" target="_blank" rel="noopener">CV</a>
         <a class="btn" href="https://github.com/Homanloo" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/homanloo/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-      <p class="meta">Tehran, Iran</p>
+      <span class="more" aria-hidden="true">▼</span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section id="about" class="stop">
+    <div class="sign">
+      <span class="kana">わたし</span>
+      <h2>About</h2>
+      <div class="sign-nb"><span>← Home</span><span>Work →</span></div>
     </div>
 
-    <figure class="sim">
-      <div class="sim-frame">
-        <canvas id="sim" width="160" height="100" aria-label="Live heat diffusion simulation"></canvas>
+    <div class="about">
+      <div class="portrait">
+        <img src="assets/avatar.webp" alt="Anime-style portrait of Mohammad in sunglasses and a black hoodie" width="720" height="720">
       </div>
-      <figcaption>
-        <span class="mono">∂T/∂t = α∇²T − u·∇T + q</span>
-        <span>Explicit finite differences, solved live in your browser. Move the cursor (or tap) to add heat.</span>
-        <span class="mono muted" id="sim-clock">t = 0.00</span>
-      </figcaption>
-    </figure>
+      <div class="card about-text">
+        <p>
+          I'm an M.Sc. student in <strong>Modeling, Simulation &amp; Control</strong> at Sharif University of Technology,
+          where I also did my B.Sc. in Chemical Engineering. I also work as a software developer at <strong>Hatch-Up Capital</strong>.
+        </p>
+        <p>
+          My favourite kind of problem starts as a differential equation and ends as a plot. Most of my numerical
+          work is written from scratch: no black-box solvers, just the method, the tests and the figures.
+          On the other side, I build data and ML tools that help people make decisions.
+        </p>
+        <p>
+          Away from the keyboard you'll find me playing football, rock climbing, writing, or lost in a map.
+        </p>
+      </div>
+    </div>
   </section>
 
-  <section id="work" class="cell">
-    <p class="prompt">In [2]: <span>work</span></p>
-    <h2>Work</h2>
-    <article class="entry">
-      <div class="entry-head">
-        <h3>Software Developer · Hatch-Up Capital</h3>
+  <section id="work" class="stop">
+    <div class="sign">
+      <span class="kana">しごと</span>
+      <h2>Work</h2>
+      <div class="sign-nb"><span>← About</span><span>Projects →</span></div>
+    </div>
+
+    <article class="card job">
+      <div class="head">
+        <div>
+          <h3>Software Developer</h3>
+          <p class="where">Hatch-Up Capital</p>
+        </div>
         <span class="date">Jun 2025 – present</span>
       </div>
       <ul>
@@ -73,112 +110,119 @@
     </article>
   </section>
 
-  <section id="projects" class="cell">
-    <p class="prompt">In [3]: <span>for p in projects: print(p)</span></p>
-    <h2>Projects</h2>
-    <p class="section-note">Most of my numerical work is written from scratch: no black-box solvers, just the method, the tests and the plots.</p>
+  <section id="projects" class="stop">
+    <div class="sign">
+      <span class="kana">さくひん</span>
+      <h2>Projects</h2>
+      <div class="sign-nb"><span>← Work</span><span>Background →</span></div>
+    </div>
 
-    <div class="grid">
-      <article class="card featured">
-        <div class="card-top"><span class="tag">thesis → rewrite</span><a class="repo" href="https://github.com/Homanloo/pec" target="_blank" rel="noopener">repo ↗</a></div>
+    <div class="tickets">
+      <article class="ticket wide">
+        <div class="ticket-top"><span class="no">No. 01 · thesis → rewrite</span><span class="stamp">Python</span></div>
         <h3>PEC: Phase Equilibrium Calculator</h3>
         <p>Saturation pressures, bubble and dew points, flash and phase diagrams for multicomponent mixtures with cubic equations of state. A Python library, a documented web API and a web app. Started as my B.Sc. thesis; now being rebuilt from scratch.</p>
-        <p class="stack">Python · NumPy · SciPy · TypeScript · Docker</p>
+        <div class="ticket-foot"><span>NumPy · SciPy · TypeScript · Docker</span><a href="https://github.com/Homanloo/pec" target="_blank" rel="noopener">View repo →</a></div>
       </article>
 
-      <article class="card featured">
-        <div class="card-top"><span class="tag">course project</span><span class="repo off">private</span></div>
+      <article class="ticket wide">
+        <div class="ticket-top"><span class="no">No. 02 · course project</span><span class="stamp">Python</span></div>
         <h3>Microwave Thawing of Frozen Food</h3>
         <p>Couples the microwave field in the oven (Helmholtz equation) with heat conduction and thawing inside the food (enthalpy method). Studies thermal runaway, the turntable and pulsed defrost heating. Every solver, spline and integrator is written from scratch.</p>
-        <p class="stack">Python · FDM · weighted residuals · ODE integrators</p>
+        <div class="ticket-foot"><span>FDM · weighted residuals · ODE integrators</span><span class="private">Private</span></div>
       </article>
 
-      <article class="card">
-        <div class="card-top"><span class="tag">course project</span><span class="repo off">private</span></div>
+      <article class="ticket">
+        <div class="ticket-top"><span class="no">No. 03 · course project</span><span class="stamp">C++</span></div>
         <h3>Rayleigh Batch Distillation</h3>
-        <p>Simulated distillation curves for four feeds, from naphtha to pressurized LPG, with Newton solves at every step and a 7-point stencil for the curve slopes. Standard C++17, no dependencies beyond the standard library.</p>
-        <p class="stack">C++17 · Newton's method · thermodynamics</p>
+        <p>Simulated distillation curves for four feeds, from naphtha to pressurized LPG, with Newton solves at every step and a 7-point stencil for the curve slopes. Standard C++17, no dependencies.</p>
+        <div class="ticket-foot"><span>Newton's method · thermodynamics</span><span class="private">Private</span></div>
       </article>
 
-      <article class="card">
-        <div class="card-top"><span class="tag">process control</span><a class="repo" href="https://github.com/Homanloo/System_control_MATLAB_Simulink" target="_blank" rel="noopener">repo ↗</a></div>
+      <article class="ticket">
+        <div class="ticket-top"><span class="no">No. 04 · process control</span><span class="stamp">MATLAB</span></div>
         <h3>Chemical Reactor Control</h3>
         <p>Temperature, pressure and concentration control for two reactors in series. Ziegler–Nichols controller design, studied in servo and regulatory modes.</p>
-        <p class="stack">MATLAB · Simulink</p>
+        <div class="ticket-foot"><span>Simulink</span><a href="https://github.com/Homanloo/System_control_MATLAB_Simulink" target="_blank" rel="noopener">View repo →</a></div>
       </article>
 
-      <article class="card">
-        <div class="card-top"><span class="tag">heat transfer</span><a class="repo" href="https://github.com/Homanloo/fin_temp_distribution" target="_blank" rel="noopener">repo ↗</a></div>
+      <article class="ticket">
+        <div class="ticket-top"><span class="no">No. 05 · heat transfer</span><span class="stamp">MATLAB</span></div>
         <h3>Turbine Fin Cooling</h3>
         <p>Temperature distribution and heat loss in turbine fins, steady and transient, solved with Gauss–Seidel on a grid and checked against the recommended turbine inlet temperature.</p>
-        <p class="stack">MATLAB · Gauss–Seidel</p>
+        <div class="ticket-foot"><span>Gauss–Seidel</span><a href="https://github.com/Homanloo/fin_temp_distribution" target="_blank" rel="noopener">View repo →</a></div>
       </article>
 
-      <article class="card">
-        <div class="card-top"><span class="tag">mass transfer</span><a class="repo" href="https://github.com/Homanloo/advection-diffusion-FDM" target="_blank" rel="noopener">repo ↗</a></div>
+      <article class="ticket">
+        <div class="ticket-top"><span class="no">No. 06 · mass transfer</span><span class="stamp">Python</span></div>
         <h3>1D Advection–Diffusion</h3>
-        <p>The equation behind the animation above, in one dimension: a finite difference solution of an advection–diffusion problem.</p>
-        <p class="stack">Python · Jupyter</p>
+        <p>A finite difference solution of an advection–diffusion problem, from mesh to plots, in a Jupyter notebook.</p>
+        <div class="ticket-foot"><span>FDM · Jupyter</span><a href="https://github.com/Homanloo/advection-diffusion-FDM" target="_blank" rel="noopener">View repo →</a></div>
       </article>
 
-      <article class="card">
-        <div class="card-top"><span class="tag">equipment design</span><a class="repo" href="https://github.com/Homanloo/distillation_column_design" target="_blank" rel="noopener">repo ↗</a></div>
+      <article class="ticket">
+        <div class="ticket-top"><span class="no">No. 07 · equipment design</span><span class="stamp">Excel</span></div>
         <h3>Distillation Column Design</h3>
         <p>Hydraulic and mechanical design of a tray column: spacing, diameter, weeping and pressure drop checks, AutoCAD drawings, and a weight and cost estimate.</p>
-        <p class="stack">Excel · AutoCAD</p>
+        <div class="ticket-foot"><span>AutoCAD</span><a href="https://github.com/Homanloo/distillation_column_design" target="_blank" rel="noopener">View repo →</a></div>
       </article>
 
-      <article class="card">
-        <div class="card-top"><span class="tag">machine learning</span></div>
+      <article class="ticket">
+        <div class="ticket-top"><span class="no">No. 08 · machine learning</span><span class="stamp">Python</span></div>
         <h3>Model Selection Studies</h3>
         <p>Cleaning, feature engineering and comparison of classic models with cross validation and learning curves, on the
           <a href="https://github.com/Homanloo/ML-Diabetes-Predictor" target="_blank" rel="noopener">diabetes</a> and
           <a href="https://github.com/Homanloo/Titanic-Survival" target="_blank" rel="noopener">Titanic</a> datasets.</p>
-        <p class="stack">Python · scikit-learn · Pandas</p>
+        <div class="ticket-foot"><span>scikit-learn · Pandas</span></div>
       </article>
     </div>
 
     <h3 class="sub">Notes I write</h3>
-    <div class="grid">
-      <article class="card slim">
-        <div class="card-top"><span class="tag">LaTeX · Persian</span><a class="repo" href="https://github.com/Homanloo/ATP-notes" target="_blank" rel="noopener">repo ↗</a></div>
+    <div class="tickets">
+      <article class="ticket wide">
+        <div class="ticket-top"><span class="no">LaTeX · Persian</span><span class="stamp">Notes</span></div>
         <h3>Advanced Transport Phenomena</h3>
         <p>Course notes on momentum transport, from the equations of change to boundary layers, with TikZ figures and an English–Persian glossary.</p>
+        <div class="ticket-foot"><span>XeLaTeX · TikZ</span><a href="https://github.com/Homanloo/ATP-notes" target="_blank" rel="noopener">View repo →</a></div>
       </article>
-      <article class="card slim">
-        <div class="card-top"><span class="tag">LaTeX</span><span class="repo off">private</span></div>
+      <article class="ticket wide">
+        <div class="ticket-top"><span class="no">LaTeX</span><span class="stamp">Notes</span></div>
         <h3>Advanced Numerical Math Handbook</h3>
         <p>A quick-lookup handbook of numerical methods: formulation, iteration flow and worked examples for each one.</p>
+        <div class="ticket-foot"><span>LaTeX</span><span class="private">Private</span></div>
       </article>
     </div>
   </section>
 
-  <section id="background" class="cell">
-    <p class="prompt">In [4]: <span>background.describe()</span></p>
-    <h2>Background</h2>
+  <section id="background" class="stop">
+    <div class="sign">
+      <span class="kana">まなび</span>
+      <h2>Background</h2>
+      <div class="sign-nb"><span>← Projects</span><span>Contact →</span></div>
+    </div>
 
     <div class="cols">
       <div>
         <h3 class="sub">Education</h3>
-        <article class="entry">
-          <div class="entry-head">
+        <article class="card edu">
+          <div class="head">
             <h4>M.Sc. Chemical Engineering</h4>
             <span class="date">Oct 2026 – present</span>
           </div>
           <p>Modeling, Simulation &amp; Control · Sharif University of Technology</p>
-          <p class="muted">Ranked 35th nationally in the M.Sc. entrance exam.</p>
+          <p class="note">Ranked 35th nationally in the M.Sc. entrance exam.</p>
         </article>
-        <article class="entry">
-          <div class="entry-head">
+        <article class="card edu">
+          <div class="head">
             <h4>B.Sc. Chemical Engineering</h4>
             <span class="date">Oct 2019 – Feb 2024</span>
           </div>
           <p>Sharif University of Technology · GPA 16.1/20</p>
-          <p class="muted">Thesis: a web app for phase equilibrium calculations in multicomponent mixtures, supervised by Dr. Ramin Bozorgmehry Boozarjomehry. Top 1% of 150,000 in the national B.Sc. entrance exam.</p>
+          <p class="note">Thesis: a web app for phase equilibrium calculations in multicomponent mixtures, supervised by Dr. Ramin Bozorgmehry Boozarjomehry. Top 1% of 150,000 in the national B.Sc. entrance exam.</p>
         </article>
 
         <h3 class="sub">Courses</h3>
-        <ul class="plain">
+        <ul class="card courses">
           <li><span>Advanced Python Programming and Object-Oriented Thinking <em>Quera</em></span><span class="date">2024</span></li>
           <li><a href="https://www.coursera.org/account/accomplishments/certificate/Q95M35BQFKD4" target="_blank" rel="noopener">Advanced Learning Algorithms <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
           <li><a href="https://www.coursera.org/account/accomplishments/certificate/4JKLW37Z5VBR" target="_blank" rel="noopener">Unsupervised Learning, Recommenders, Reinforcement Learning <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
@@ -190,40 +234,50 @@
 
       <div>
         <h3 class="sub">Toolbox</h3>
-        <table class="df">
-          <thead><tr><th></th><th>use</th></tr></thead>
-          <tbody>
-            <tr><th>languages</th><td>Python, C++, MATLAB, TypeScript, SQL</td></tr>
-            <tr><th>numerics &amp; ml</th><td>NumPy, SciPy, scikit-learn, TensorFlow, embeddings</td></tr>
-            <tr><th>data &amp; viz</th><td>Pandas, Matplotlib, Seaborn</td></tr>
-            <tr><th>web</th><td>Django, REST APIs, HTML, CSS, JavaScript</td></tr>
-            <tr><th>tools</th><td>Git, Docker, Linux, LaTeX</td></tr>
-            <tr><th>engineering</th><td>COMSOL, Aspen HYSYS, Maple, AutoCAD</td></tr>
-            <tr><th>speaks</th><td>Persian (native), English (TOEFL iBT 112/120)</td></tr>
-          </tbody>
-        </table>
+        <div class="card toolbox">
+          <div><h4>Languages</h4><p>Python · C++ · MATLAB · TypeScript · SQL</p></div>
+          <div><h4>Numerics &amp; ML</h4><p>NumPy · SciPy · scikit-learn · TensorFlow · embeddings</p></div>
+          <div><h4>Data &amp; viz</h4><p>Pandas · Matplotlib · Seaborn</p></div>
+          <div><h4>Web</h4><p>Django · REST APIs · HTML · CSS · JavaScript</p></div>
+          <div><h4>Tools</h4><p>Git · Docker · Linux · LaTeX</p></div>
+          <div><h4>Engineering</h4><p>COMSOL · Aspen HYSYS · Maple · AutoCAD</p></div>
+          <div><h4>Speaks</h4><p>Persian (native) · English (TOEFL iBT 112/120)</p></div>
+        </div>
 
         <h3 class="sub">Off the clock</h3>
-        <p class="hobbies">
-          <span>football</span><span>rock climbing</span><span>writing</span><span>movies</span><span>reading</span><span>geography &amp; maps</span>
+        <p class="chips">
+          <span>⚽ football</span><span>🧗 rock climbing</span><span>✍️ writing</span><span>🎬 movies</span><span>📚 reading</span><span>🗺️ geography &amp; maps</span>
         </p>
-        <p class="muted">Member of <em>Dardaneshkade</em>, the Chemical and Petroleum Engineering department's publication.</p>
+        <p class="note">Member of <em>Dardaneshkade</em>, the Chemical and Petroleum Engineering department's publication.</p>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="cell contact">
-    <p class="prompt">In [5]: <span>contact()</span></p>
-    <h2>Say hello</h2>
-    <p>Questions about a project, a solver that refuses to converge, or something you think I'd enjoy building? Write to me.</p>
-    <a class="mail" href="mailto:homanloom@gmail.com">homanloom@gmail.com</a>
+  <section id="contact" class="stop">
+    <div class="sign">
+      <span class="kana">れんらく</span>
+      <h2>Contact</h2>
+      <div class="sign-nb"><span>← Background</span><span>End of the line</span></div>
+    </div>
+
+    <div class="contact">
+      <a class="postbox" href="mailto:homanloom@gmail.com" aria-label="Email homanloom@gmail.com">
+        <span class="slot"></span>
+        <span class="mark">〒</span>
+      </a>
+      <div>
+        <p class="big">Drop me a letter.</p>
+        <p>Questions about a project, a solver that refuses to converge, or something you think I'd enjoy building? The post box is always open.</p>
+        <a class="mail" href="mailto:homanloom@gmail.com">homanloom@gmail.com</a>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer>
   <span>© <span id="year">2026</span> Mohammad Homanloo</span>
-  <span class="muted">Kernel idle <span class="idle"></span></span>
+  <span>Made by hand · no build step</span>
 </footer>
 
 <script src="script.js"></script>
