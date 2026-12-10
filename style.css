@@ -66,9 +66,10 @@ p { margin: 0 0 .8em; }
 }
 
 .route {
+  --gap: clamp(14px, 3.4vw, 46px);
   position: relative;
   display: flex;
-  gap: clamp(14px, 3.4vw, 46px);
+  gap: var(--gap);
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, .78);
@@ -76,18 +77,19 @@ p { margin: 0 0 .8em; }
 }
 [data-theme="night"] .route { background: rgba(15, 26, 60, .82); }
 
-/* the track */
-.route::before {
+/* the track: each stop draws its own piece, so it ends exactly at the first and last pins */
+.route a::before {
   content: "";
   position: absolute;
-  left: 26px;
-  right: 26px;
-  top: 11px;
+  left: calc(var(--gap) / -2);
+  right: calc(var(--gap) / -2);
+  top: 5px;
   height: 3px;
-  border-radius: 2px;
   background: var(--soft);
   opacity: .45;
 }
+.route a:first-child::before { left: 50%; }
+.route a:last-child::before { right: 50%; }
 
 .route a {
   position: relative;
@@ -101,6 +103,7 @@ p { margin: 0 0 .8em; }
   color: var(--soft);
 }
 .pin {
+  position: relative;
   width: 13px;
   height: 13px;
   border-radius: 50%;
