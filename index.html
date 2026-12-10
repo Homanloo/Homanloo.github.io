@@ -22,9 +22,9 @@
   <nav class="route" aria-label="Sections">
     <a href="#top" data-stop="top"><span class="pin"></span><span class="lbl">Home</span></a>
     <a href="#about" data-stop="about"><span class="pin"></span><span class="lbl">About</span></a>
+    <a href="#background" data-stop="background"><span class="pin"></span><span class="lbl">Background</span></a>
     <a href="#work" data-stop="work"><span class="pin"></span><span class="lbl">Work</span></a>
     <a href="#projects" data-stop="projects"><span class="pin"></span><span class="lbl">Projects</span></a>
-    <a href="#background" data-stop="background"><span class="pin"></span><span class="lbl">Background</span></a>
     <a href="#contact" data-stop="contact"><span class="pin"></span><span class="lbl">Contact</span></a>
   </nav>
   <button class="toggle" id="toggle" type="button" aria-label="Switch between day and night">
@@ -62,7 +62,7 @@
     <div class="sign">
       <span class="kana">わたし</span>
       <h2>About</h2>
-      <div class="sign-nb"><span>← Home</span><span>Work →</span></div>
+      <div class="sign-nb"><span>← Home</span><span>Background →</span></div>
     </div>
 
     <div class="about">
@@ -88,11 +88,64 @@
     </div>
   </section>
 
+  <section id="background" class="stop">
+    <div class="sign">
+      <span class="kana">まなび</span>
+      <h2>Background</h2>
+      <div class="sign-nb"><span>← About</span><span>Work →</span></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 class="sub">Education</h3>
+        <article class="card edu">
+          <div class="head">
+            <h4>M.Sc. Chemical Engineering</h4>
+            <span class="date">Oct 2026 – present</span>
+          </div>
+          <p>Modeling, Simulation &amp; Control · Sharif University of Technology</p>
+        </article>
+        <article class="card edu">
+          <div class="head">
+            <h4>B.Sc. Chemical Engineering</h4>
+            <span class="date">Oct 2019 – Feb 2024</span>
+          </div>
+          <p>Sharif University of Technology · GPA 16.1/20</p>
+          <p class="note">Thesis: a web app for phase equilibrium calculations in multicomponent mixtures, supervised by Dr. Ramin Bozorgmehry Boozarjomehry.</p>
+          <p class="note">Member of <em>Dardaneshkade</em>, the Chemical and Petroleum Engineering department's publication.</p>
+        </article>
+
+        <h3 class="sub">Courses</h3>
+        <ul class="card courses">
+          <li><span>Advanced Python Programming and Object-Oriented Thinking <em>Quera</em></span><span class="date">2024</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/certificate/Q95M35BQFKD4" target="_blank" rel="noopener">Advanced Learning Algorithms <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/certificate/4JKLW37Z5VBR" target="_blank" rel="noopener">Unsupervised Learning, Recommenders, Reinforcement Learning <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/certificate/2CA4NJXWRGYT" target="_blank" rel="noopener">Supervised Machine Learning: Regression and Classification <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
+          <li><a href="https://quera.org/certificate/0kOM0aLs/" target="_blank" rel="noopener">Task-Oriented Course in Data Analysis with Python <em>Quera</em></a><span class="date">2023</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/certificate/92UFPYS6GG6D" target="_blank" rel="noopener">Introduction to Programming with MATLAB <em>Vanderbilt · Coursera</em></a><span class="date">2023</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="sub">Toolbox</h3>
+        <div class="card toolbox">
+          <div><h4>Languages</h4><p>Python · C++ · MATLAB</p></div>
+          <div><h4>Numerics &amp; ML</h4><p>NumPy · SciPy · scikit-learn · TensorFlow · embeddings</p></div>
+          <div><h4>Data &amp; viz</h4><p>Pandas · Matplotlib · Seaborn</p></div>
+          <div><h4>Web</h4><p>Django · REST APIs · HTML · CSS · JavaScript</p></div>
+          <div><h4>Tools</h4><p>Git · Docker · Linux · LaTeX</p></div>
+          <div><h4>Engineering</h4><p>COMSOL · Aspen HYSYS · Maple · AutoCAD</p></div>
+          <div><h4>Speaks</h4><p>Persian (native) · English (TOEFL iBT 112/120)</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="work" class="stop">
     <div class="sign">
       <span class="kana">しごと</span>
       <h2>Work</h2>
-      <div class="sign-nb"><span>← About</span><span>Projects →</span></div>
+      <div class="sign-nb"><span>← Background</span><span>Projects →</span></div>
     </div>
 
     <article class="card job">
@@ -116,7 +169,7 @@
     <div class="sign">
       <span class="kana">さくひん</span>
       <h2>Projects</h2>
-      <div class="sign-nb"><span>← Work</span><span>Background →</span></div>
+      <div class="sign-nb"><span>← Work</span><span>Contact →</span></div>
     </div>
 
     <div class="tickets">
@@ -196,64 +249,12 @@
     </div>
   </section>
 
-  <section id="background" class="stop">
-    <div class="sign">
-      <span class="kana">まなび</span>
-      <h2>Background</h2>
-      <div class="sign-nb"><span>← Projects</span><span>Contact →</span></div>
-    </div>
-
-    <div class="cols">
-      <div>
-        <h3 class="sub">Education</h3>
-        <article class="card edu">
-          <div class="head">
-            <h4>M.Sc. Chemical Engineering</h4>
-            <span class="date">Oct 2026 – present</span>
-          </div>
-          <p>Modeling, Simulation &amp; Control · Sharif University of Technology</p>
-        </article>
-        <article class="card edu">
-          <div class="head">
-            <h4>B.Sc. Chemical Engineering</h4>
-            <span class="date">Oct 2019 – Feb 2024</span>
-          </div>
-          <p>Sharif University of Technology · GPA 16.1/20</p>
-          <p class="note">Thesis: a web app for phase equilibrium calculations in multicomponent mixtures, supervised by Dr. Ramin Bozorgmehry Boozarjomehry.</p>
-          <p class="note">Member of <em>Dardaneshkade</em>, the Chemical and Petroleum Engineering department's publication.</p>
-        </article>
-
-        <h3 class="sub">Courses</h3>
-        <ul class="card courses">
-          <li><span>Advanced Python Programming and Object-Oriented Thinking <em>Quera</em></span><span class="date">2024</span></li>
-          <li><a href="https://www.coursera.org/account/accomplishments/certificate/Q95M35BQFKD4" target="_blank" rel="noopener">Advanced Learning Algorithms <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
-          <li><a href="https://www.coursera.org/account/accomplishments/certificate/4JKLW37Z5VBR" target="_blank" rel="noopener">Unsupervised Learning, Recommenders, Reinforcement Learning <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
-          <li><a href="https://www.coursera.org/account/accomplishments/certificate/2CA4NJXWRGYT" target="_blank" rel="noopener">Supervised Machine Learning: Regression and Classification <em>Stanford · Coursera</em></a><span class="date">2023</span></li>
-          <li><a href="https://quera.org/certificate/0kOM0aLs/" target="_blank" rel="noopener">Task-Oriented Course in Data Analysis with Python <em>Quera</em></a><span class="date">2023</span></li>
-          <li><a href="https://www.coursera.org/account/accomplishments/certificate/92UFPYS6GG6D" target="_blank" rel="noopener">Introduction to Programming with MATLAB <em>Vanderbilt · Coursera</em></a><span class="date">2023</span></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="sub">Toolbox</h3>
-        <div class="card toolbox">
-          <div><h4>Languages</h4><p>Python · C++ · MATLAB</p></div>
-          <div><h4>Numerics &amp; ML</h4><p>NumPy · SciPy · scikit-learn · TensorFlow · embeddings</p></div>
-          <div><h4>Data &amp; viz</h4><p>Pandas · Matplotlib · Seaborn</p></div>
-          <div><h4>Web</h4><p>Django · REST APIs · HTML · CSS · JavaScript</p></div>
-          <div><h4>Tools</h4><p>Git · Docker · Linux · LaTeX</p></div>
-          <div><h4>Engineering</h4><p>COMSOL · Aspen HYSYS · Maple · AutoCAD</p></div>
-          <div><h4>Speaks</h4><p>Persian (native) · English (TOEFL iBT 112/120)</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="contact" class="stop">
     <div class="sign">
       <span class="kana">れんらく</span>
       <h2>Contact</h2>
-      <div class="sign-nb"><span>← Background</span><span>End of the line</span></div>
+      <div class="sign-nb"><span>← Projects</span><span>End of the line</span></div>
     </div>
 
     <div class="contact">
