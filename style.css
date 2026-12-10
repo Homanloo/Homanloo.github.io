@@ -340,26 +340,40 @@ strong { color: var(--ink); }
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 30%, #fff 0 12%, transparent 13%),
-    radial-gradient(circle at 42% 26%, #fff 0 10%, transparent 11%),
-    linear-gradient(180deg, #5c9be6, #a9d2f5);
   border: 6px solid var(--card);
   box-shadow: var(--shadow);
 }
-[data-theme="night"] .portrait {
-  background:
-    radial-gradient(circle at 26% 26%, #fbf1c7 0 9%, rgba(251, 241, 199, .25) 10% 16%, transparent 17%),
-    linear-gradient(180deg, #0c1838, #2a3f7a);
-}
 .portrait img {
-  position: absolute;
-  left: 50%;
-  bottom: -12%;
-  width: 112%;
-  height: auto;
-  transform: translateX(-50%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.35);
+  transform-origin: 52% 30%;
+  transition: filter 1.2s;
 }
+
+/* Day for night: the same photo, darkened and tinted, with a moon, stars and a lamp glow on top. */
+.portrait::before, .portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+.portrait::before { background: linear-gradient(180deg, rgba(8, 18, 70, .78), rgba(10, 22, 70, .5) 45%, rgba(10, 20, 60, .3)); }
+.portrait::after {
+  background:
+    radial-gradient(circle at 24% 22%, #fbf1c7 0 5%, rgba(251, 241, 199, .3) 5.5% 9%, transparent 13%),
+    radial-gradient(circle at 12% 40%, #fff 0 .5%, transparent .8%),
+    radial-gradient(circle at 36% 9%, #fff 0 .4%, transparent .7%),
+    radial-gradient(circle at 70% 14%, #fff 0 .5%, transparent .8%),
+    radial-gradient(circle at 84% 30%, #fff 0 .4%, transparent .7%),
+    radial-gradient(circle at 105% 68%, rgba(243, 183, 91, .45), transparent 45%);
+}
+[data-theme="night"] .portrait img { filter: brightness(.6) saturate(.7); }
+[data-theme="night"] .portrait::before, [data-theme="night"] .portrait::after { opacity: 1; }
 .about-text { font-size: 17.5px; }
 .about-text p:last-child { margin-bottom: 0; }
 
