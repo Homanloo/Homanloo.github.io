@@ -465,9 +465,20 @@ strong { color: var(--ink); }
 
 /* background */
 .cols {
+  --gap: clamp(28px, 5vw, 60px);
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(28px, 5vw, 60px);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+/* On wide screens the Background sign's posts land on the centres of its two columns. */
+@media (min-width: 901px) {
+  #background { --gap: clamp(28px, 5vw, 60px); container-type: inline-size; }
+  #background .sign { width: calc((100cqw + var(--gap)) / 2 + 90px); }
+  #background .sign::before, #background .sign::after { bottom: -48px; height: 48px; }
+  #background .sign::before { left: calc(50% - (100cqw + var(--gap)) / 4 - 3px); }
+  #background .sign::after { right: calc(50% - (100cqw + var(--gap)) / 4 - 3px); }
+  #background h3.sub { justify-content: center; }
 }
 .edu { margin-bottom: 16px; }
 .edu h4 { font-size: 19px; }
