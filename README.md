@@ -11,7 +11,7 @@ A summer countryside theme with a day and night toggle. Plain HTML, CSS and Java
 | `index.html` | All the content: hero, About, Background, Work, Projects, Courses, Contact |
 | `style.css` | Day and night colours (top of the file), then the styles per section |
 | `script.js` | Theme toggle, route map, typing dialogue box, seeds and fireflies |
-| `assets/` | Images as WebP: `hero-day`, `hero-night` (same scene), `photo`, `avatar` (favicon) |
+| `assets/` | Images as WebP: `hero-day`, `hero-night` (same scene), `photo`, `avatar` (favicon); `preview.jpg` is the link preview |
 
 ## Preview
 
