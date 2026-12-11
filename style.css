@@ -605,7 +605,21 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .route a:not(.here) .lbl { display: none; }
+  /* only the current stop is named, under its pin, so the stops stay evenly spaced */
+  .route { gap: 16px; padding: 6px 18px 22px; }
+  .route .lbl { display: none; }
+  .route a.here .lbl {
+    display: block;
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .stop { padding-top: 64px; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; }
+  .btn { text-align: center; }
+  .more { display: none; }
   /* the painting gets shorter so the dialogue box sits below him, not on him */
   .hero { height: auto; min-height: 0; }
   .scene, #sky { height: 72svh; }
